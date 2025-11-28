@@ -1,700 +1,829 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gaurav Joshi - Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Joshi - Full-Stack Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
 
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+        /* Animated Background */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s; }
+        .shape:nth-child(3) { width: 100px; height: 100px; top: 80%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        body.dark-mode {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        body.dark-mode section {
+            background: #0f172a !important;
+        }
+
+        body.dark-mode .bg-light {
+            background: #1e293b !important;
+        }
+
+        body.dark-mode .skill-card,
+        body.dark-mode .timeline-content,
+        body.dark-mode .project-card,
+        body.dark-mode .contact-info {
+            background: #1e293b;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .section-title {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .lead,
+        body.dark-mode p,
+        body.dark-mode h4,
+        body.dark-mode h5 {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        body.dark-mode .contact-item a {
+            color: #cbd5e1;
+        }
+
+        /* Hero Section */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 100px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+        }
+
+        .btn-custom {
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Skills Section */
+        .skill-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Experience Timeline - Left Aligned */
+.timeline-horizontal {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline-item {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-dot-left {
+    width: 20px;
+    height: 20px;
+    background: var(--gradient);
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-line-left {
+    width: 2px;
+    height: calc(100% + 50px);
+    background: var(--gradient);
+    position: absolute;
+    left: 10px;
+    transform: translateX(-50%);
+    top: 20px;
+}
+
+.timeline-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-left: 20px;
+}
+
+.timeline-content:hover {
+    transform: translateX(10px);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+/* Dark mode for timeline */
+body.dark-mode .timeline-dot-left {
+    border-color: #1e293b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline-line-left {
+        display: none;
+    }
+    
+    .timeline-content {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+}
+
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .project-header {
+            background: var(--gradient);
+            padding: 30px;
+            color: white;
+        }
+
+        .project-body {
+            padding: 30px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Scroll Animation */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .timeline::before { left: 0; }
+            .timeline-dot { left: 0; transform: translateX(0); }
+        }
+    </style>
 </head>
-
 <body>
-
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Richard hanrick" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Richard hanrick">Gaurav Manoj Joshi</h1>
-
-          <p class="title">Web developer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:gmjoshi.personal@gmail.com" class="contact-link">gmjoshi.personal@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+917726964399" class="contact-link">+91 772 696 4399</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1999-11-22">November 22, 1999</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Bengaluru, Karnataka, INDIA</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://github.com/gauravmbjoshi" target="_blank" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/gauravmbjoshi/" target="_blank" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.instagram.com/gauravmbjoshi/" target="_blank" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            Hi, I'm Gaurav Joshi – a passionate Web Developer dedicated to building responsive, scalable, and user-friendly web applications.
-<p>
-With a strong foundation in frontend and backend development, I specialize in crafting seamless digital experiences through clean, efficient, and optimized code. From dynamic web apps to enterprise-level solutions, I thrive on problem-solving, debugging, and fine-tuning performance to deliver top-notch results.
-</p><p>
-Currently, I’m working at Tata Consultancy Services (TCS), where I collaborate with cross-functional teams to create impactful solutions while keeping up with industry best practices. I love tackling challenges, learning new technologies, and pushing the boundaries of what’s possible on the web.
-</p>
-<p>
-Let's build something great together! 🚀
-          </p>
-
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web design</h4>
-
-                <p class="service-item-text">
-                  The most modern and high-quality design made at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
-
-                <p class="service-item-text">
-                  High-quality development of sites at the professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Graphic Design</h4>
-
-                <p class="service-item-text">
-                  I enjoy graphic design as a creative outlet, blending aesthetics with technology.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Photography</h4>
-
-                <p class="service-item-text">
-                  I make high-quality photos of any category at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        
-
-
-        
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title"></h3>
-
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <!-- #RESUME -->
-<article class="resume" data-page="resume">
-
-  <header>
-    <h2 class="h2 article-title">Resume</h2>
-  </header>
-
-  <!-- Education Section -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="book-outline"></ion-icon>
-      </div>
-      <h3 class="h3">Education</h3>
-    </div>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">B.Tech - SRM Institute of Science and Technology</h4>
-        <span>2018 — 2022</span>
-        <p class="timeline-text">
-          Electrical and Electronics Engineering | CGPA: 8.78
-        </p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Experience Section -->
-  <section class="timeline">
-    <div class="title-wrapper">
-      <div class="icon-box">
-        <ion-icon name="briefcase-outline"></ion-icon>
-      </div>
-      <h3 class="h3">Experience</h3>
-    </div>
-
-    <ol class="timeline-list">
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">System Engineer - Tata Consultancy Services</h4>
-        <span>Oct 2022 — Present</span>
-        <p class="timeline-text">
-          Working on scalable web applications, optimizing performance, and collaborating with cross-functional teams to deliver innovative solutions.
-        </p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- Skills Section -->
-  <section class="skill">
-    <h3 class="h3 skills-title">Skills</h3>
-    <ul class="skills-list content-card">
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Frontend Development</h5>
-          <data value="95">95%</data>
-        </div>
-        <div class="skill-progress-bg">
-          <div class="skill-progress-fill" style="width: 95%;"></div>
-        </div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Backend Development</h5>
-          <data value="90">90%</data>
-        </div>
-        <div class="skill-progress-bg">
-          <div class="skill-progress-fill" style="width: 90%;"></div>
-        </div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Database Management</h5>
-          <data value="85">85%</data>
-        </div>
-        <div class="skill-progress-bg">
-          <div class="skill-progress-fill" style="width: 85%;"></div>
-        </div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">DevOps & Cloud</h5>
-          <data value="80">80%</data>
-        </div>
-        <div class="skill-progress-bg">
-          <div class="skill-progress-fill" style="width: 80%;"></div>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-
-
-</article>
-
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Projects</h2>
-        </header>
-<section class="testimonials">
-
-          
-
-<ul class="">
-
-  <li class="testimonials-item">
-    <div class="content-card" data-testimonials-item>
-
-      <figure class="testimonials-avatar-box">
-        <img src="./assets/images/avatar-1.png" alt="LFT80 LFW (Linear Friction Welding) Project" width="60" data-testimonials-avatar>
-      </figure>
-
-      <h4 class="h4 testimonials-item-title" data-testimonials-title>LFT80 LFW (Linear Friction Welding) Project</h4>
-
-      <div class="testimonials-text" data-testimonials-text>
-        <p>
-          Developed advanced data analysis tools in MATLAB, featuring GUI-based statistical analysis, data parsing, and graphical visualization of WELD data. Extracted, processed, and analyzed raw data using MATLAB, ensuring accuracy and consistency in reporting.
-        </p>
-        <p>
-          Automated the generation of Weld Acceptance Reports (WAR) by integrating MATLAB-generated graphs and statistical insights into the final reports. Handled diverse data formats (.xml, .doc, .csv) and implemented M code to P code conversion for enhanced security and optimized performance. Packaged and deployed executable applications for seamless WAR report generation.
-        </p>
-      </div>
-
-    </div>
-  </li>
-
-  <li class="testimonials-item">
-    <div class="content-card" data-testimonials-item>
-
-      <figure class="testimonials-avatar-box">
-        <img src="./assets/images/avatar-1.png" alt="Task Tracking & Project Management System" width="60" data-testimonials-avatar>
-      </figure>
-
-      <h4 class="h4 testimonials-item-title" data-testimonials-title>Task Tracking & Project Management System</h4>
-
-      <div class="testimonials-text" data-testimonials-text>
-        <p>
-          Developed a full-stack task tracking and project management system to optimize workflow efficiency across five project phases. Performed data structuring and management by extracting bid document (Excel) details with Pandas and organizing structured task data in MS SQL for efficient tracking.
-        </p>
-        <p>
-          Built a React-based frontend, allowing engineers to claim, pause, and complete tasks dynamically while maintaining real-time status updates. Implemented a dual API architecture, utilizing FastAPI for high-performance asynchronous operations and RESTful APIs for standard data transactions. 
-        </p>
-        <p>
-          Integrated role-based access control (RBAC) with Engineer, Manager, and Admin roles, ensuring structured project management and secure access. Developed an advanced manager dashboard using Plotly, providing real-time visualizations of project progress, workload distribution, and estimated completion timelines.
-        </p>
-        <p>
-          Leveraged Azure DevOps for database management, continuous integration, and collaborative code reviews. Developed a Python-based backend, incorporating FastAPI, REST APIs, Pandas, Plotly, NumPy, SQLAlchemy, and other key libraries for efficient data handling and automation.
-        </p>
-      </div>
-
-    </div>
-  </li>
-
-  <li class="testimonials-item">
-    <div class="content-card" data-testimonials-item>
-
-      <figure class="testimonials-avatar-box">
-        <img src="./assets/images/avatar-1.png" alt="AI-Powered Resume Screening Tool" width="60" data-testimonials-avatar>
-      </figure>
-
-      <h4 class="h4 testimonials-item-title" data-testimonials-title>AI-Powered Resume Screening Tool</h4>
-
-      <div class="testimonials-text" data-testimonials-text>
-        <p>
-          Developed a Flask-based application that automates resume screening and ranking based on job descriptions. Built a smart matching algorithm using Pandas, NumPy, Scikit-learn, BeautifulSoup, PDFMiner, python-docx, and FuzzyWuzzy.
-        </p>
-        <p>
-          Implemented support for multiple resume formats (.txt, .docx, .pdf) to ensure comprehensive candidate evaluation. Designed a ranking system that scores resumes from best to worst fit, displaying match percentages to aid recruiters in quick decision-making.
-        </p>
-        <p>
-          Integrated an intuitive web interface where users can upload job descriptions and resumes, receiving instant, ranked results. Optimized processing speed to handle large volumes of resumes efficiently, enhancing recruitment workflow automation.
-        </p>
-      </div>
-
-    </div>
-  </li>
-
-  <li class="testimonials-item">
-    <div class="content-card" data-testimonials-item>
-
-      <figure class="testimonials-avatar-box">
-        <img src="./assets/images/avatar-1.png" alt="MERN Stack Blog Web Application" width="60" data-testimonials-avatar>
-      </figure>
-
-      <h4 class="h4 testimonials-item-title" data-testimonials-title>MERN Stack Blog Web Application</h4>
-
-      <div class="testimonials-text" data-testimonials-text>
-        <p>
-          <strong>Frontend:</strong> React.js, Tailwind CSS, React Router Dom, Redux Toolkit<br>
-          <strong>Backend:</strong> Node.js, Express, MongoDB
-        </p>
-        <p>
-          Implemented robust authentication using JSON Web Tokens and Google OAuth. Ensured security with specific admin pages for both client and backend. Developed an admin dashboard for managing posts, comments, and users with full CRUD operations.
-        </p>
-        <p>
-          Designed a fully responsive user interface with dark mode for an enhanced user experience. Developed sophisticated search capabilities with filtering and sorting using MongoDB queries. Implemented interactive community features allowing users to leave, edit, and delete comments on posts.
-        </p>
-        <p>
-          Successfully deployed the application on the Render platform, making it live and accessible.
-        </p>
-        <p>
-          <strong>Links:</strong><br>
-          <a href="https://github.com/gauravmbjoshi/mern-blog" target="_blank">GitHub Repository</a><br>
-          <a href="https://mern-blog-kjyf.onrender.com/" target="_blank">Live Demo</a>
-        </p>
-      </div>
-
-    </div>
-  </li>
-
-</ul>
-
-
-
-         </section>
-         <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://www.gauravmbjoshi.in">GJ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
             </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
         </div>
-        <section class="projects">
+    </nav>
 
+    <!-- Hero Section -->
+    <section id="home" class="hero d-flex align-items-center">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-12 text-center" data-aos="fade-up">
+                    <h1>Hi, I'm Gaurav Manoj Joshi</h1>
+                    <h2 class="subtitle">Full-Stack Developer | AI Enthusiast</h2>
+                    <h5 class="mb-4 text-white">Crafting scalable web applications with React, Node.js, and cutting-edge technologies. 3+ years at TCS delivering enterprise solutions.</h5>
+                    <a href="#contact" class="btn-custom btn-primary-custom">Get In Touch</a>
+                    <a href="#projects" class="btn-custom btn-outline-custom">View Projects</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down text-white fa-2x"></i>
+        </div>
+    </section>
 
-          
-          <div class="filter-select-box">
+    <!-- About Section -->
+    <section id="about" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">About Me</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-12" data-aos="fade-up">
+                    <p class="lead text-center mb-4">Results-driven Full-Stack Developer with 3 years of experience at Tata Consultancy Services, specializing in building and deploying scalable web applications. Proven track record of increasing operational efficiency by up to 40% through innovative solutions.</p>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="p-3">
+                                <i class="fas fa-code skill-icon"></i>
+                                <h4>3+ Years</h4>
+                                <p>Experience in IT</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="p-3">
+                                <i class="fas fa-project-diagram skill-icon"></i>
+                                <h4>10+ Projects</h4>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="p-3">
+                                <i class="fas fa-briefcase skill-icon"></i>
+                                <h4>Enterprise</h4>
+                                <p>Solutions Delivered</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="p-3">
+                                <i class="fas fa-chart-line skill-icon"></i>
+                                <h4>70% Efficiency</h4>
+                                <p>Improvement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <button class="filter-select" data-select>
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-laptop-code skill-icon"></i>
+                        <h4>Frontend</h4>
+                        <p>React.js, Next.js, Redux, Tailwind CSS, Bootstrap, Material UI, shadCN ui</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-server skill-icon"></i>
+                        <h4>Backend</h4>
+                        <p>Node.js, Express.js, Nest.js, Flask, FastAPI, Golang, REST APIs, GraphQL</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-database skill-icon"></i>
+                        <h4>Databases</h4>
+                        <p>MongoDB, PostgreSQL, MySQL, MS SQL, Firebase, Redis</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-cloud skill-icon"></i>
+                        <h4>Cloud & DevOps</h4>
+                        <p>AWS (EC2, S3, Lambda), Azure, Docker, Kubernetes, CI/CD</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-robot skill-icon"></i>
+                        <h4>AI & Tools</h4>
+                        <p>OpenAI API, Tesseract OCR,<br> OpenCV</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="skill-card text-center">
+                        <i class="fas fa-tasks skill-icon"></i>
+                        <h4>Methodologies</h4>
+                        <p>Agile, Scrum, Git, Jira,<br> CI/CD Pipelines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-              <div class="select-value" data-selecct-value>Select category</div>
+    <!-- Experience Section -->
+<section id="experience" class="bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
+        </div>
+        <div class="timeline-horizontal">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="row align-items-start">
+                    <div class="col-md-1 text-center">
+                        <div class="timeline-dot-left"></div>
+                        <div class="timeline-line-left"></div>
+                    </div>
+                    <div class="col-md-11">
+                        <div class="timeline-content">
+                            <h3>System Engineer</h3>
+                            <h5 class="text-muted">Tata Consultancy Services (TCS)</h5>
+                            <p class="text-muted"><i class="fas fa-calendar-alt"></i> Oct 2022 - Present | <i class="fas fa-map-marker-alt"></i> Bengaluru, India</p>
+                            <ul class="mt-3">
+                                <li>Delivered 3+ full-stack applications increasing operational efficiency by up to 70%</li>
+                                <li>Architected project management system with RBAC for 150+ engineers</li>
+                                <li>Engineered AI-powered resume screening tool with 90% match accuracy</li>
+                                <li>Created MATLAB automation tools reducing report generation time by 70%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-tasks"></i> Task Tracking & PM System</h3>
+                        </div>
+                        <div class="project-body">
+                            <p>Full-stack project management system with RBAC, increasing task visibility by 80% for 150+ engineers. Integrated Plotly dashboards and Azure CI/CD.</p>
+                            <div class="mt-3">
 
-            </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-brain"></i> AI Resume Screening Tool</h3>
+                        </div>
+                        <div class="project-body">
+                            <p>AI-powered tool using OpenAI API to evaluate 500+ resumes with 90% accuracy. Automated parsing from PDF/DOCX with intelligent ranking algorithm.</p>
+                            <div class="mt-3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-blog"></i> MERN Stack Blog</h3>
+                        </div>
+                        <div class="project-body">
+                            <p>Secure, mobile-responsive blog application with JWT/OAuth authentication and admin panel for content management.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">MongoDB</span>
+                                <span class="tech-badge">Express</span>
+                                <span class="tech-badge">React</span>
+                                <span class="tech-badge">Node.js</span>
+                                <a href="https://mern-blog-kjyf.onrender.com/"><span class="tech-badge">Link <i class="fa-solid fa-link"></i></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3><i class="fas fa-file-invoice"></i> Invoice Generator</h3>
+                        </div>
+                        <div class="project-body">
+                            <p>Python-based OCR tool to extract invoice data from PDFs, reducing processing time by 40% using Tesseract and OpenCV.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Tesseract OCR</span>
+                                <span class="tech-badge">OpenCV</span>
+                                <span class="tech-badge">Pandas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Contact Section -->
+    <section id="contact" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email</h5>
+                                <a href="mailto:gmjoshi.personal@gmail.com">gmjoshi.personal@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5>Phone</h5>
+                                <a href="tel:+917726964399">+91-7726964399</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <h5>GitHub</h5>
+                                <a href="https://github.com/yourusername" target="_blank">github.com/gauravjoshi</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <h5>LinkedIn</h5>
+                                <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/gauravjoshi</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links mb-3">
+                <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:gmjoshi.personal@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2025 Gaurav Manoj Joshi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+
+        // Add hover effect to skill cards
+        const skillCards = document.querySelectorAll('.skill-card');
+        skillCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const icon = darkModeToggle.querySelector('i');
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
             
-
-          </div>
-
-          
-
-        </section>
-
-      </article>
-
-
-
-
-
-     
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://maps.google.com/maps?q=bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="https://formsubmit.co/gmjoshi.connect@gmail.com" method="POST" class="form" data-form>
-  
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit">
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
-    </div>
-
-  </main>
-
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+    </script>
 </body>
-
 </html>
